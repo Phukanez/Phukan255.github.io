@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>Ghost Prank</title>
+
+<style>
+body{
+    margin:0;
+    overflow:hidden;
+    background:black;
+}
+
+video, img{
+    position:fixed;
+    inset:0;
+    width:100vw;
+    height:100vh;
+    object-fit:cover;
+}
+
+#ghost{
+    display:none;
+}
+</style>
+</head>
+<body>
+
+<video id="cam" autoplay playsinline></video>
+
+<img id="ghost"
+src="https://img1.pic.in.th/images/images2f2ec6b62432b600.jpg">
+
+<script>
+const cam = document.getElementById("cam");
+const ghost = document.getElementById("ghost");
+
+navigator.mediaDevices.getUserMedia({
+    video:true
+})
+.then(stream => {
+    cam.srcObject = stream;
+
+    setTimeout(() => {
+        cam.style.display = "none";
+        ghost.style.display = "block";
+    }, 3000);
+})
+.catch(() => {
+    alert("ไม่สามารถเปิดกล้องได้");
+});
+</script>
+
+</body>
+</html>
